@@ -10,8 +10,8 @@
 <div align="center">
 
 ![GitHub stars](https://img.shields.io/github/stars/coffeetron832/Giraffile?style=social)
-![Privacy](https://img.shields.io/badge/Privacy-Zero_Server-brightgreen)
-![Version](https://img.shields.io/badge/version-2.6.0-blue)
+![Privacy](https://img.shields.io/badge/Privacy-Zero_Server-yellow)
+![Version](https://img.shields.io/badge/version-2.7.0-yellow)
 ![License](https://img.shields.io/badge/license-MIT-yellow)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
 
@@ -44,7 +44,6 @@ By using your browser’s native storage capabilities (**IndexedDB**), files tra
 * **Zero-Server:** No intermediary servers. Your data never leaves your trusted network.
 * **Self-Destruction:** Files are automatically deleted after the configured time.
 * **100% Privacy:** No logs, no cloud databases, no tracking.
-* **Dark Mode:** Designed for visual comfort in any environment.
 * **Open Source:** You can verify the code and ensure your privacy is truly protected.
 
 ---
@@ -56,7 +55,7 @@ By using your browser’s native storage capabilities (**IndexedDB**), files tra
     <!-- Si usa modo claro -->
     <img src="giraffe03.png" width="50" alt="Mascota Giraffile" align="middle" style="vertical-align: middle;">
   </picture>
-  Try Giraffile v2.4.0
+  Try Giraffile v2.7.0
 </h2>
 
 Need to share files privately and securely? Don't trust the cloud with your data.

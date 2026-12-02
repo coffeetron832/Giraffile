@@ -7,24 +7,15 @@
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#121212">
     <title>Giraffile - Comparte archivos de forma fácil, rápida y segura</title>
-    <meta name="description" content="Giraffile permite compartir archivos de forma privada, segura y sin servidores intermedios. Envío P2P directo desde tu navegador.">
+    <meta name="description" content="Giraffile permite compartir archivos de forma privada: envío P2P directo entre navegadores, cifrado de extremo a extremo, sin subir el archivo a ningún servidor.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Giraffile - Comparte archivos de forma fácil, rápida y segura">
-    <meta property="og:description" content="Comparte archivos de forma privada, directo desde tu navegador y sin servidores intermedios.">
+    <meta property="og:description" content="Comparte archivos de forma privada, directo desde tu navegador y cifrados de extremo a extremo.">
     <meta property="og:url" content="https://giraffile.pages.dev/">
     <link rel="canonical" href="https://giraffile.pages.dev/">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="stylesheet" href="spots.css">
 
-    <!--
-        Librerías de soporte P2P, QR y compresión local.
-        "defer" evita que bloqueen el renderizado; se ejecutan en orden antes de DOMContentLoaded.
-
-        PENDIENTE DE SEGURIDAD: añadir integrity + crossorigin="anonymous" a PeerJS y JSZip
-        (o alojarlas en tu propio dominio). Para calcular el hash:
-        curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A
-        y usar integrity="sha384-<resultado>".
-    -->
     <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script defer
@@ -183,7 +174,7 @@
                         <div id="output" aria-live="polite"></div>
 
                         <div class="step-actions">
-                            <button type="button" class="btn" id="btnStep3Back" data-action="irAlPaso" data-arg="2">‹ Volver a configuración</button>
+                            <button type="button" class="btn" id="btnStep3Back" data-action="irAlPaso" data-arg="2">‹ Atrás</button>
                             <button type="button" class="btn btn-primary" id="btnGenerar" data-action="generarLink">Generar enlace seguro</button>
                         </div>
                     </div>
@@ -219,7 +210,7 @@
     </main>
 
     <footer id="footerText">
-        Giraffile v2.6.0 | © 2026 jahp. Todos los derechos reservados.
+        Giraffile v2.7.0 | © 2026 jahp. Licencia MIT.
     </footer>
 
     <!-- Ventana modal de aviso legal (el JS la abre y rellena #disclaimerContenido) -->
@@ -284,7 +275,22 @@
             if (vUpload) vUpload.classList.add('hidden-view');
         }
 
+        // Al mostrar el archivo recibido (o el enlace abierto): oculta el panel de carga y la portada
+        // y ofrece "enviar otro". Antes lo hacía un MutationObserver vigilando #preview.
+        function mostrarVistaPreview() {
+            const uploadSection = document.getElementById('upload-section');
+            const sendAnotherContainer = document.getElementById('sendAnotherContainer');
+            const vUpload = document.getElementById('viewUpload');
+
+            if (uploadSection) uploadSection.classList.add('hidden-view');
+            if (sendAnotherContainer) sendAnotherContainer.style.display = 'block';
+            ocultarHome();
+            if (vUpload) vUpload.classList.remove('hidden-view');
+        }
+
         function resetearParaNuevoEnvio() {
+            if (typeof reiniciarEstadoEnvio === 'function') reiniciarEstadoEnvio();
+
             const uploadSection = document.getElementById('upload-section');
             const previewSection = document.getElementById('preview');
             const sendAnotherContainer = document.getElementById('sendAnotherContainer');
@@ -388,45 +394,13 @@
                 if (typeof QRCode === 'undefined') faltan.push('QRCode');
                 const errorMsg = $('errorMsg');
                 if (faltan.length && errorMsg) {
-                    errorMsg.textContent = 'No se pudieron cargar componentes necesarios (' + faltan.join(', ') +
-                        '). Revisa tu conexión y recarga la página.';
+                    const tr = (typeof i18n !== 'undefined' && typeof currentLang !== 'undefined' && i18n[currentLang]) || {};
+                    errorMsg.textContent = (tr.errLibs || 'No se pudieron cargar componentes necesarios. Revisa tu conexión y recarga la página.') +
+                        ' (' + faltan.join(', ') + ')';
                 }
 
-                // Estado del paso 1: cuando hay archivos se muestra el botón "Siguiente"
-                // y el panel de archivos pasa al lado de la zona de arrastre.
-                const limiteContainer = $('limiteContainer');
-                const btnNext = $('btnNextToStep2');
-                const step1 = $('step1');
-
-                if (limiteContainer && btnNext && step1) {
-                    const syncPaso1 = () => {
-                        const hayArchivos = window.getComputedStyle(limiteContainer).display !== 'none';
-                        btnNext.style.display = hayArchivos ? 'block' : 'none';
-                        step1.classList.toggle('has-files', hayArchivos);
-                    };
-                    new MutationObserver(syncPaso1)
-                        .observe(limiteContainer, { attributes: true, attributeFilter: ['style'] });
-                    syncPaso1();
-                }
-
-                // Estado de la vista previa: al mostrarse oculta el panel de carga y la portada
-                const previewSection = $('preview');
-                const uploadSection = $('upload-section');
-                const sendAnotherContainer = $('sendAnotherContainer');
-
-                if (previewSection && uploadSection) {
-                    new MutationObserver(() => {
-                        const visible = window.getComputedStyle(previewSection).display !== 'none';
-                        if (visible) {
-                            uploadSection.classList.add('hidden-view');
-                            if (sendAnotherContainer) sendAnotherContainer.style.display = 'block';
-                            ocultarHome();
-                            $('viewUpload').classList.remove('hidden-view');
-                        } else if (sendAnotherContainer) {
-                            sendAnotherContainer.style.display = 'none';
-                        }
-                    }).observe(previewSection, { attributes: true, attributeFilter: ['style', 'class'] });
-                }
+                // El estado del paso 1 (botón "Siguiente" y clase has-files) lo gestiona
+                // manejarSeleccionArchivo() en ui.js.
             });
         })();
     </script>
