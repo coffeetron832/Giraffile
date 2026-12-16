@@ -11,7 +11,7 @@
 
 ![GitHub stars](https://img.shields.io/github/stars/coffeetron832/Giraffile?style=social)
 ![Privacy](https://img.shields.io/badge/Privacy-Zero_Server-yellow)
-![Version](https://img.shields.io/badge/version-2.7.0-yellow)
+![Version](https://img.shields.io/badge/version-2.8.0-yellow)
 ![License](https://img.shields.io/badge/license-MIT-yellow)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
 
