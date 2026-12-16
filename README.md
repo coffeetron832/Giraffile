@@ -48,7 +48,7 @@ Thank you for helping the giraffe continue to protect everyone's privacy! 🦒
 
 
 <h2>
-  Try Giraffile v2.7.0
+  Try Giraffile v2.8.0
 </h2>
 
 Start sharing now: https://giraffile.pages.dev/
