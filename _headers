@@ -1,0 +1,17 @@
+# Cabeceras de seguridad de Giraffile (Cloudflare Pages: este archivo va en la raíz del sitio).
+#
+# Content-Security-Policy, explicada:
+#   script-src 'self'        -> solo se ejecuta JavaScript de este dominio (sin CDNs, sin código en línea).
+#   style-src ... 'unsafe-inline' -> hace falta porque la interfaz usa atributos style="..." (no permite <script>).
+#   font-src 'self'          -> la fuente Inter se sirve desde /fonts.
+#   img-src ... data: blob:  -> data: para la flecha del selector; blob: para la vista previa de imágenes.
+#   object-src blob:         -> la vista previa de PDF usa <embed> con una URL blob: local.
+#   connect-src              -> solo el servidor de conexión de PeerJS (señalización). El tráfico WebRTC
+#                               con la otra persona y con STUN/TURN no pasa por esta directiva.
+#   frame-ancestors 'none'   -> ninguna otra página puede incrustar Giraffile.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; object-src blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin

@@ -1,0 +1,21 @@
+Descargado el 2026-12-15
+
+js/vendor/peerjs.min.js
+  origen: https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js
+  sha256 (hex): ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5
+  sha256 (base64): rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=
+
+js/vendor/jszip.min.js
+  origen: https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js
+  sha256 (hex): acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e
+  sha256 (base64): rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=
+
+js/vendor/qrcode.min.js
+  origen: https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js
+  sha256 (hex): c541ef06327885a8415bca8df6071e14189b4855336def4f36db54bde8484f36
+  sha256 (base64): xUHvBjJ4hahBW8qN9gceFBibSFUzbe9PNttUvehITzY=
+
+fonts/inter-latin-wght-normal.woff2
+  origen: https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/files/inter-latin-wght-normal.woff2
+  sha256 (hex): 7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90
+  sha256 (base64): dgc1Txx8Ov+qg9XvvHCzVSjV9KnSl29VN8IaX/ycqpA=

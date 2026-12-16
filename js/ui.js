@@ -93,9 +93,6 @@ window.addEventListener('load', () => {
     if (typeof i18n !== 'undefined' && !i18n[currentLang]) currentLang = 'es';
     document.documentElement.lang = currentLang;
 
-    const selectorIdioma = document.getElementById('langSelect');
-    if (selectorIdioma) selectorIdioma.value = currentLang;
-
     // Cada paso va por separado: si uno falla, los demás se ejecutan igual
     try {
         if (typeof aplicarTraduccion === 'function') aplicarTraduccion();
@@ -156,6 +153,9 @@ function irAlPaso(paso) {
             }
         }
     }
+
+    // El logo del encabezado pasa a flecha de "volver" solo en el paso 1
+    if (typeof actualizarBotonAtras === 'function') actualizarBotonAtras();
 }
 
 /* =========================================================

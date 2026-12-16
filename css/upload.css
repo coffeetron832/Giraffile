@@ -1,0 +1,509 @@
+/* ==========================================================================
+   upload.css - Enviar un archivo
+   Panel de carga y asistente de 3 pasos: archivo, tiempo, enlace (con lista de archivos,
+   zona de arrastre, enlace generado y código QR).
+   ========================================================================== */
+
+/* ==========================================
+   ESTRUCTURA Y LAYOUT
+   ========================================== */
+
+#main-wrapper {
+    max-width: 800px;
+    width: 100%;
+    margin: auto;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-4);
+    position: relative;
+    z-index: 1;
+}
+
+/* Tarjeta principal: panel de cristal que agrupa los 3 pasos */
+.upload-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: var(--space-5);
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--glass-shadow);
+}
+
+/* ==========================================
+   ASISTENTE DE 3 PASOS
+   ========================================== */
+
+.steps-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.steps-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.steps-sep {
+    opacity: 0.3;
+}
+
+.step-dot {
+    opacity: 0.5;
+    transition: opacity 0.2s ease;
+}
+
+#indicatorStep1 {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+/* No se define display aquí: ui.js muestra/oculta cada paso con style.display */
+.wizard-step {
+    animation: fadeIn 0.25s ease-out;
+}
+
+/* Encabezado de cada paso, alineado a la izquierda */
+.step-head {
+    margin: 0 0 var(--space-4) 0;
+    text-align: left;
+}
+
+.step-title {
+    margin: 0 0 var(--space-1) 0;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: var(--text-color);
+}
+
+.step-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-strong);
+    line-height: 1.4;
+}
+
+.field-label {
+    display: block;
+    margin: 0 0 var(--space-2) 0;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-color);
+    text-align: left;
+}
+
+.hint-label {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 400;
+    line-height: 1.4;
+    opacity: 0.85;
+}
+
+.step-actions {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.step-actions .btn {
+    flex: 1;
+    width: auto;
+    margin-top: 0;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* .btn va después en el archivo y pisaba margen/padding; la doble clase gana siempre */
+.btn.btn-block {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: var(--space-4);
+    padding: 14px;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* ---- Paso 1: texto + archivos | zona de arrastre ---- */
+.step1-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+}
+
+.step1-intro .step-head {
+    margin-bottom: var(--space-3);
+}
+
+.drop-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    min-height: 170px;
+    box-sizing: border-box;
+    border: 2px dashed var(--glass-border);
+    padding: var(--space-5) var(--space-4);
+    text-align: center;
+    border-radius: 10px;
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+    word-break: break-word;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.drop-zone:hover,
+.drop-zone:focus-visible {
+    border-color: var(--accent-color);
+}
+
+.drop-zone--over {
+    border-color: var(--accent-color);
+    background-color: rgba(255, 192, 77, 0.08);
+}
+
+.drop-zone input {
+    display: none;
+}
+
+.drop-icon {
+    width: 44px;
+    height: 44px;
+    fill: var(--accent-color);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.drop-prompt {
+    color: var(--text-color);
+    font-weight: 500;
+    pointer-events: none;
+}
+
+.limit-panel {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+}
+
+.limit-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* Lista de archivos elegidos (los <li> los genera ui.js) */
+.file-list {
+    margin: var(--space-3) 0 0 0;
+    padding-left: 0;
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    list-style: none;
+    text-align: left;
+    word-break: break-word;
+}
+
+/* ---- Paso 2: texto | selector de caducidad ---- */
+.step-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: center;
+}
+
+.step-split .step-head {
+    margin-bottom: 0;
+}
+
+.step-split .control-group {
+    margin: 0;
+}
+
+/* ---- Escritorio: aprovechar el ancho ---- */
+@media (min-width: 720px) {
+    .step1-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+            "intro drop"
+            "files drop";
+        column-gap: var(--space-5);
+        row-gap: var(--space-3);
+    }
+
+    .step1-intro {
+        grid-area: intro;
+    }
+
+    .drop-zone {
+        grid-area: drop;
+        min-height: 210px;
+    }
+
+    .limit-panel {
+        grid-area: files;
+        align-self: start;
+    }
+
+    /* Sin archivos: el texto se centra junto a la zona de arrastre */
+    .wizard-step:not(.has-files) .step1-intro {
+        grid-row: 1 / span 2;
+        align-self: center;
+    }
+
+    .step-split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: var(--space-5);
+    }
+}
+
+/* ==========================================
+   CAMPOS, AVISOS Y SALIDA DEL PASO 3
+   ========================================== */
+
+.control-group {
+    margin-bottom: 12px;
+}
+
+.error {
+    color: #ff6b6b;
+    font-weight: 700;
+    word-break: break-word;
+    font-size: 0.85rem;
+}
+
+#errorMsg {
+    margin: var(--space-2) 0 0 0;
+}
+
+#errorMsg:empty {
+    display: none;
+}
+
+select#expiry {
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    background-color: var(--glass-bg);
+    color: var(--text-color);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin-top: 2px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+select#expiry:focus {
+    border-color: var(--accent-color);
+}
+
+select#expiry option {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+#output {
+    margin: 0;
+}
+
+#output:empty {
+    display: none;
+}
+
+#output:not(:empty) {
+    margin-bottom: var(--space-4);
+}
+
+textarea {
+    width: 100%;
+    height: 50px;
+    margin-top: 8px;
+    background-color: var(--textarea-bg);
+    color: var(--text-color);
+    border: 1px solid var(--box-border);
+    padding: 6px;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: var(--font-primary);
+    resize: none;
+    font-size: 0.85rem;
+}
+
+/* ==========================================
+   LISTA DE ARCHIVOS, ENLACE Y QR (generados desde ui.js)
+   ========================================== */
+
+.file-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.file-list li:last-child {
+    border-bottom: none;
+}
+
+.file-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-remove {
+    flex: none;
+    padding: var(--space-1) var(--space-2);
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: #ff6b6b;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.file-remove:hover {
+    background-color: rgba(255, 107, 107, 0.14);
+}
+
+.prep-box {
+    margin-top: var(--space-3);
+    padding: var(--space-4);
+    background: var(--timer-bg);
+    border-radius: 6px;
+    text-align: left;
+}
+
+.prep-text {
+    margin: 0 0 var(--space-2) 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.success-msg {
+    margin: 0 0 var(--space-2) 0;
+    color: #5ddf8a;
+    font-weight: 700;
+    text-align: left;
+}
+
+#qrWrapper {
+    margin-top: var(--space-4);
+    text-align: center;
+}
+
+/* Negro sobre blanco con margen: así lo leen todos los lectores de QR */
+.qr-box {
+    display: inline-block;
+    padding: var(--space-3);
+    background: #ffffff;
+    border-radius: 10px;
+    line-height: 0;
+}
+
+.qr-box canvas,
+.qr-box img {
+    display: block;
+    margin: 0 auto;
+}
+
+.qr-caption {
+    margin: var(--space-2) 0 0 0;
+    font-size: 0.8rem;
+    color: var(--text-strong);
+}
+
+.file-size {
+    flex: none;
+    font-size: 0.82rem;
+    color: var(--footer-color);
+    white-space: nowrap;
+}
+
+/* Aviso bajo el mensaje de éxito: visible pero sin gritar */
+.note-msg {
+    margin: 0 0 var(--space-3) 0;
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.88rem;
+    line-height: 1.4;
+    text-align: left;
+    color: var(--text-strong);
+    background: rgba(255, 192, 77, 0.08);
+    border-left: 3px solid var(--accent-color);
+    border-radius: 6px;
+}
+
+/* El botón "Copiar" ocupa todo el ancho (más específico que .btn.btn-block de móvil/escritorio) */
+#output .btn.btn-block {
+    margin-top: var(--space-3);
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+    #main-wrapper {
+        margin: 6px auto;
+    }
+
+}
+
+@media (max-width: 640px) {
+    .upload-card {
+        padding: 16px 14px;
+    }
+
+    .drop-zone {
+        min-height: 130px;
+        padding: var(--space-4) var(--space-3);
+    }
+
+    .drop-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    select#expiry {
+        width: 100%;
+    }
+}

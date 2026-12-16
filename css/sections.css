@@ -1,0 +1,134 @@
+/* ==========================================================================
+   sections.css - Sección de Privacidad de la portada
+   (el encabezado se maneja en spots.css)
+     1. Contenedor de la sección
+     2. Privacidad
+   ========================================================================== */
+
+/* ==========================================
+   1. CONTENEDOR DE LA SECCIÓN
+   ========================================== */
+
+.home-sections {
+    width: 100%;
+    background-color: var(--bg-color);
+}
+
+.home-section {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 64px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.section-title {
+    margin: 0 0 var(--space-2) 0;
+    font-size: 1.7rem;
+    line-height: 1.25;
+    text-align: center;
+    color: var(--text-strong);
+}
+
+.section-lead {
+    max-width: 640px;
+    margin: 0 auto 32px auto;
+    text-align: center;
+    line-height: 1.6;
+    color: var(--text-color);
+    opacity: 0.88;
+}
+
+/* ==========================================
+   2. PRIVACIDAD
+   ========================================== */
+
+.privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.info-col {
+    box-sizing: border-box;
+    padding: var(--space-5);
+    text-align: left;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    border-top-width: 3px;
+    border-radius: var(--radius-card);
+}
+
+.info-col--ok {
+    border-top-color: #5ddf8a;
+}
+
+.info-col--warn {
+    border-top-color: var(--accent-color);
+}
+
+.info-col-title {
+    margin: 0 0 var(--space-3) 0;
+    font-size: 1.05rem;
+    color: var(--text-strong);
+}
+
+.info-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.info-list li {
+    position: relative;
+    margin: 0 0 var(--space-3) 0;
+    padding-left: 26px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-color);
+}
+
+.info-list li:last-child {
+    margin-bottom: 0;
+}
+
+.info-list li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 18px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.info-col--ok .info-list li::before {
+    content: "✓";
+    color: #5ddf8a;
+}
+
+.info-col--warn .info-list li::before {
+    content: "!";
+    color: var(--accent-color);
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 720px) {
+    .home-section {
+        padding: 48px 16px;
+    }
+
+    .section-title {
+        font-size: 1.45rem;
+    }
+
+    .privacy-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

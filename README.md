@@ -17,52 +17,15 @@
 
 </div>
 
-## Thank you for choosing Giraffile. We're happy to have reached 100 stars! (August 1, 2026)
-
 Giraffile is a **local privacy** tool designed to share files quickly and securely without relying on cloud servers. 
 
 <h2>
-  <picture>
-    <!-- Si el usuario usa modo oscuro -->
-    <source media="(prefers-color-scheme: dark)" srcset="giraffe02.png">
-    <!-- Si usa modo claro -->
-    <img src="giraffe03.png" width="50" alt="Mascota Giraffile" align="middle" style="vertical-align: middle;">
-  </picture>
   Why Giraffile?
 </h2>
 In today’s world, sharing a file often means handing it over to a large corporation, storing it on an external server, and losing control over who has access to it. Giraffile cuts out the middleman. 
 
 By using your browser’s native storage capabilities (**IndexedDB**), files travel directly from your device to the recipient’s. Once the timer expires, the file is permanently destroyed.
 
-### How It Works
-1. Drag your file to the drop zone.
-2. Select the link’s expiration time.
-3. Generate a unique link that you can send to anyone you need.
-4. When the time expires, the file disappears forever.
-
-### Features
-* **Zero-Server:** No intermediary servers. Your data never leaves your trusted network.
-* **Self-Destruction:** Files are automatically deleted after the configured time.
-* **100% Privacy:** No logs, no cloud databases, no tracking.
-* **Open Source:** You can verify the code and ensure your privacy is truly protected.
-
----
-
-<h2>
-  <picture>
-    <!-- Si el usuario usa modo oscuro -->
-    <source media="(prefers-color-scheme: dark)" srcset="giraffe02.png">
-    <!-- Si usa modo claro -->
-    <img src="giraffe03.png" width="50" alt="Mascota Giraffile" align="middle" style="vertical-align: middle;">
-  </picture>
-  Try Giraffile v2.7.0
-</h2>
-
-Need to share files privately and securely? Don't trust the cloud with your data.
-
-Start sharing now: https://giraffile.pages.dev/
-
----
 
 ## ❤️ Acknowledgements
 
@@ -83,5 +46,13 @@ A very special thank you to the developers who dedicated their time and talent t
 
 Thank you for helping the giraffe continue to protect everyone's privacy! 🦒
 
----
+
+<h2>
+  Try Giraffile v2.7.0
+</h2>
+
+Start sharing now: https://giraffile.pages.dev/
+
+## Thank you for choosing Giraffile. We're happy to have reached 100 stars! (August 1, 2026)
+
 *Developed by jahp / coffetron832 | Licensed under MIT.*

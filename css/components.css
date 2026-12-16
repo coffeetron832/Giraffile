@@ -1,0 +1,253 @@
+/* ==========================================================================
+   components.css - Componentes compartidos
+   Botones, vista previa del archivo recibido (temporizador y progreso),
+   botones de resultado y ventana modal del aviso legal.
+   ========================================================================== */
+
+/* ==========================================
+   BOTONES CON GLASSMORPHISM
+   ========================================== */
+
+.btn {
+    font-family: var(--font-primary);
+    padding: 10px 20px;
+    border-radius: 8px;
+
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    color: var(--text-color);
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 5px;
+    display: inline-block;
+    font-size: 0.9rem;
+
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: #121212;
+    border: 1px solid transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    border-color: transparent;
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.btn-primary:active {
+    filter: brightness(1);
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Botón "Copiar" tras copiar (más específico que .btn:hover) */
+.btn.btn-ok,
+.btn.btn-ok:hover {
+    background-color: #28a745;
+    border-color: transparent;
+    color: #ffffff;
+}
+
+/* ==========================================
+   VISTA PREVIA / RESULTADO DE LA DESCARGA
+   ========================================== */
+
+/* Vista previa / resultado (el JS la muestra con style.display) */
+#preview {
+    margin-top: 0;
+    padding: 20px;
+    display: none;
+    box-sizing: border-box;
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--glass-shadow);
+    text-align: left;
+}
+
+.preview-title {
+    margin: 0 0 10px 0;
+    color: var(--text-color);
+}
+
+#fileMeta {
+    color: var(--text-color);
+    margin-bottom: 12px;
+}
+
+.file-meta {
+    font-size: 0.85rem;
+    color: var(--footer-color);
+    margin-bottom: 8px;
+    word-break: break-all;
+}
+
+.timer-container {
+    margin: 10px 0;
+    background: var(--timer-bg);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.timer-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+#fileContent {
+    margin-top: 12px;
+}
+
+#fileContent img, #fileContent embed, #fileContent pre {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+progress {
+    width: 100%;
+    height: 10px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: none;
+    background-color: var(--bg-color);
+}
+
+progress::-webkit-progress-bar {
+    background-color: var(--bg-color);
+}
+
+progress::-webkit-progress-value {
+    background-color: var(--accent-color);
+}
+
+progress::-moz-progress-bar {
+    background-color: var(--accent-color);
+}
+
+/* Botones inferiores del resultado */
+#sendAnotherContainer {
+    margin-top: 0;
+}
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.result-actions > .btn {
+    flex: 1 1 200px;
+    box-sizing: border-box;
+    margin-top: 0;
+    padding: 14px;
+    text-align: center;
+    text-decoration: none;
+}
+
+#btnDescargaDirecta {
+    font-weight: 700;
+}
+
+/* ==========================================
+   MODAL DE AVISO LEGAL
+   ========================================== */
+
+.modal-disclaimer {
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 28px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    position: relative;
+    color: var(--text-color);
+    text-align: left;
+}
+
+.close-disclaimer {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    padding: 0 6px;
+    background: none;
+    border: none;
+    color: var(--footer-color);
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: bold;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.close-disclaimer:hover {
+    color: var(--text-color);
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 640px) {
+    .btn, button.btn {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        text-align: center;
+    }
+
+    /* Atrás / Siguiente siguen lado a lado en móvil */
+    .step-actions .btn {
+        width: auto;
+    }
+}
